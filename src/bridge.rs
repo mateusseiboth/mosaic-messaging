@@ -27,6 +27,9 @@ pub mod qobject {
         fn send(self: Pin<&mut Messaging>, number: &QString, text: &QString);
         #[qinvokable]
         fn delete_thread(self: Pin<&mut Messaging>, number: &QString);
+        /// The contact's name for `number` (People), or the number itself.
+        #[qinvokable]
+        fn display_name(self: &Messaging, number: &QString) -> QString;
 
         #[qsignal]
         fn failed(self: Pin<&mut Messaging>, message: &QString);
@@ -43,6 +46,7 @@ use std::time::Duration;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
 
+use crate::contacts;
 use crate::store::{self, Message, Store};
 
 enum Job {
@@ -111,7 +115,12 @@ fn qt_known_paths(qt: &cxx_qt::CxxQtThread<qobject::Messaging>) -> Vec<Message> 
 
 impl qobject::Messaging {
     fn publish(mut self: Pin<&mut Self>) {
-        let threads = serde_json::to_string(&self.store.threads()).unwrap_or_else(|_| "[]".into());
+        let names = contacts::load();
+        let mut threads = self.store.threads();
+        for t in threads.iter_mut() {
+            t.name = contacts::find_name(&names, &t.number).unwrap_or_default();
+        }
+        let threads = serde_json::to_string(&threads).unwrap_or_else(|_| "[]".into());
         let conv = serde_json::to_string(&self.store.conversation(&self.current.to_string())).unwrap_or_else(|_| "[]".into());
         self.as_mut().set_threads_json(QString::from(&threads));
         self.as_mut().set_conversation_json(QString::from(&conv));
@@ -192,6 +201,11 @@ impl qobject::Messaging {
         if let Some(e) = err {
             self.as_mut().failed(&QString::from(&e));
         }
+    }
+
+    fn display_name(&self, number: &QString) -> QString {
+        let number = number.to_string();
+        QString::from(&contacts::find_name(&contacts::load(), &number).unwrap_or(number))
     }
 
     fn delete_thread(mut self: Pin<&mut Self>, number: &QString) {

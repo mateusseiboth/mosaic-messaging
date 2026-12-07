@@ -31,6 +31,8 @@ pub struct Thread {
     pub time: i64,
     pub unread: usize,
     pub last_outgoing: bool,
+    /// The contact's name from People, "" when the number isn't saved.
+    pub name: String,
 }
 
 #[derive(Default)]
@@ -82,6 +84,7 @@ impl Store {
                 time: i64::MIN,
                 unread: 0,
                 last_outgoing: false,
+                name: String::new(),
             });
             if !m.read && !m.outgoing {
                 t.unread += 1;

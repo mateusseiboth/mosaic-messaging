@@ -18,7 +18,14 @@ Window {
         id: stack
         anchors.fill: parent
         anchors.topMargin: Qt.platform.pluginName === "wayland" ? 0 : 26
-        Component.onCompleted: push(Qt.resolvedUrl("ThreadsPage.qml"), { messaging: messaging })
+        Component.onCompleted: {
+            push(Qt.resolvedUrl("ThreadsPage.qml"), { messaging: messaging })
+            // `mosaic-messaging --to <number>` (from People): straight to that conversation.
+            const args = Qt.application.arguments
+            const i = args.indexOf("--to")
+            if (i >= 0 && i + 1 < args.length)
+                push(Qt.resolvedUrl("ConversationPage.qml"), { messaging: messaging, number: args[i + 1] })
+        }
     }
 
     // Development: `--screenshots=<dir>` saves threads, a conversation and a new message.

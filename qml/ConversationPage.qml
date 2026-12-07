@@ -32,7 +32,7 @@ Page {
         x: Theme.pageMargin
         y: Theme.margin
         width: parent.width - Theme.pageMargin * 2
-        text: page.isNew ? "Nova mensagem" : page.number
+        text: page.isNew ? "Nova mensagem" : page.messaging.displayName(page.number)
         textStyle: "title"
         elide: Text.ElideRight
         wrapMode: Text.NoWrap
