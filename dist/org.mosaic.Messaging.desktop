@@ -4,5 +4,5 @@ Name=Mensagens
 Name[en]=Messaging
 Comment=SMS
 Exec=mosaic-messaging
-Icon=mail-message-new
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/chat.svg
 Categories=Network;Chat;
