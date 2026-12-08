@@ -12,7 +12,7 @@ The SMS app of **Mosaic**, a Linux phone shell with the look of Windows Phone 8.
 
 - Conversation list, newest first: name or number, a two-line preview (in the accent colour while unread), time / weekday / date on the right. Press and hold to delete a conversation.
 - Conversation: received messages on the left in the accent colour with the tail at the top, sent ones on the right in a lighter shade with the tail at the bottom; time in each bubble, "enviando…" and "falha ao enviar" while sending or when it failed.
-- New message with a "Para" field; the AppBar's "enviar" sends (attachments and emoji are not there yet).
+- New message with a "Para" field; the AppBar's "enviar" sends. No attachments: ModemManager sends no MMS.
 
 ## How it talks to the modem
 
