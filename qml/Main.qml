@@ -44,6 +44,8 @@ Window {
                 () => save("threads"),
                 () => stack.push(Qt.resolvedUrl("ConversationPage.qml"), { messaging: messaging, number: "Ana" }),
                 () => save("conversation"),
+                () => stack.currentItem.toggleEmoji(),
+                () => save("emoji"),
                 () => { stack.pop(); stack.push(Qt.resolvedUrl("ConversationPage.qml"), { messaging: messaging, number: "" }) },
                 () => save("new"),
             ]
