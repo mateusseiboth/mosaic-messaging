@@ -22,7 +22,7 @@ Through ModemManager on the system bus:
 - Sending creates an SMS object with `Messaging.Create({number, text})` and calls `Sms.Send()` on it.
 - History lives in `~/.local/share/mosaic/messages.json` (the modem only has room for a few messages); messages are never deleted from the modem.
 
-Contacts are not looked up yet: conversations show the number.
+Conversations show the contact's name from People (`~/.local/share/mosaic/contacts.json`, matched on the last 8 to 11 digits) and fall back to the number. `mosaic-messaging --to <number>` opens that conversation directly (People's "enviar SMS").
 
 Part of Mosaic — see [mosaic-shell](https://github.com/mateusseiboth/mosaic-shell), [mosaic-controls](https://github.com/mateusseiboth/mosaic-controls), [mosaic-settings](https://github.com/mateusseiboth/mosaic-settings) and [mosaic-greeter](https://github.com/mateusseiboth/mosaic-greeter).
 

@@ -28,7 +28,8 @@ Item {
             width: box.width - 20
             text: bubble.message ? bubble.message.text : ""
             wrapMode: Text.Wrap
-            color: Theme.foreground
+            // On the accent: white in both themes.
+            color: "#ffffff"
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontNormal
         }

@@ -60,7 +60,7 @@ Page {
                 width: parent.width - Theme.pageMargin * 2 - 50
                 Text {
                     width: parent.width
-                    text: row.modelData.number
+                    text: row.modelData.name || row.modelData.number
                     elide: Text.ElideRight
                     color: Theme.foreground
                     font.family: Theme.fontFamily

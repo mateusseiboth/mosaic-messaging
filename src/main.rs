@@ -1,5 +1,6 @@
-mod store;
 mod bridge;
+mod contacts;
+mod store;
 
 use cxx_qt_lib::{QGuiApplication, QQmlApplicationEngine, QString, QUrl};
 
