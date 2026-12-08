@@ -26,6 +26,8 @@ Conversations show the contact's name from People (`~/.local/share/mosaic/contac
 
 Part of Mosaic — see [mosaic-shell](https://github.com/mateusseiboth/mosaic-shell), [mosaic-controls](https://github.com/mateusseiboth/mosaic-controls), [mosaic-settings](https://github.com/mateusseiboth/mosaic-settings) and [mosaic-greeter](https://github.com/mateusseiboth/mosaic-greeter).
 
+- Emoji: the app bar's "emoji" button opens a panel over it with five kinds (carinhas, gestos, corações, coisas, natureza); a tap adds the emoji to the message. Tests: `tests/run.sh` (qmltestrunner).
+
 ## Building
 
 Needs Rust, Qt 6 (Base, Declarative) and [mosaic-controls](https://github.com/mateusseiboth/mosaic-controls) next to this repository:

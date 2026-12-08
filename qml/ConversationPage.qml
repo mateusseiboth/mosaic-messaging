@@ -74,17 +74,26 @@ Page {
 
     TextBox {
         id: compose
-        anchors { left: parent.left; right: parent.right; bottom: bar.top; margins: Theme.pageMargin }
+        anchors { left: parent.left; right: parent.right; bottom: emoji.visible ? emoji.top : bar.top; margins: Theme.pageMargin }
         placeholder: "digite uma mensagem"
         onAccepted: page.send()
+    }
+
+    function toggleEmoji() { emoji.visible = !emoji.visible }
+
+    // "emoji" on the app bar opens the emoji over it; a tap adds one.
+    EmojiPanel {
+        id: emoji
+        anchors { left: parent.left; right: parent.right; bottom: bar.top }
+        visible: false
+        onPicked: (e) => { compose.text += e }
     }
 
     AppBar {
         id: bar
         buttons: [
             AppBarButton { icon: "send"; text: "enviar"; enabled: compose.text.trim().length > 0; onClicked: page.send() },
-            AppBarButton { icon: "attach"; text: "anexar"; enabled: false },
-            AppBarButton { icon: "emoji"; text: "emoji"; enabled: false }
+            AppBarButton { icon: "emoji"; text: "emoji"; onClicked: page.toggleEmoji() }
         ]
     }
 
